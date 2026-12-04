@@ -132,7 +132,7 @@ else {
                                 </div>
                             </div>
                             <div id="profile-menu-container" class="relative">
-                                <button type="button" id="profile-menu-toggle" title="Open profile menu" aria-haspopup="true" aria-expanded="false" onclick="toggleProfileMenu(event)" class="portal-avatar-button">
+                                <button type="button" id="profile-menu-toggle" aria-label="Account menu" aria-controls="profile-menu" aria-haspopup="menu" aria-expanded="false" onclick="toggleProfileMenu(event)" class="portal-avatar-button">
                                     <span class="portal-avatar w-[34px] h-[34px] lg:w-[40px] lg:h-[40px] rounded-full overflow-hidden">
                                         <img src="./images/default-avatar.png" alt="user avatar" class="w-full h-full object-cover">
                                     </span>
@@ -142,8 +142,8 @@ else {
                                     <div class="profile-menu-heading">
                                         <span class="material-symbols-outlined">account_circle</span>
                                         <div>
-                                            <strong>Account</strong>
-                                            <small>Manage your workspace access</small>
+                                            <strong name="user_name">My account</strong>
+                                            <small name="user_role"></small>
                                         </div>
                                     </div>
                                     <button type="button" class="profile-menu-item hidden" data-profile-permission="PROFILE" role="menuitem" onclick="openProfileMenuRoute('profile')">

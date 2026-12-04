@@ -138,6 +138,25 @@ window.onload = function() {
     window.addEventListener('popstate', resolveUrlPage);
     window.addEventListener('resize', syncHeaderHeight);
     document.addEventListener('click', closeProfileMenuOnOutsideClick);
+    const accountMenu = document.getElementById('profile-menu-container')
+    accountMenu?.addEventListener('focusout', event => {
+        if(!accountMenu.contains(event.relatedTarget)) closeProfileMenu()
+    })
+    accountMenu?.addEventListener('keydown', event => {
+        const menu = document.getElementById('profile-menu')
+        if(menu.classList.contains('hidden')) return
+        if(event.key === 'Escape'){
+            closeProfileMenu()
+            document.getElementById('profile-menu-toggle').focus()
+        } else if(['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)){
+            const items = [...menu.querySelectorAll('.profile-menu-item:not(.hidden)')]
+            const index = items.indexOf(document.activeElement)
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
+                (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+            event.preventDefault()
+            items[next]?.focus()
+        }
+    })
 
     const toggler = document.getElementById('toggler')
     if(toggler) toggler.addEventListener('click', toggleNavigation)
@@ -220,6 +239,7 @@ function toggleProfileMenu(event){
     const shouldOpen = menu.classList.contains('hidden')
     menu.classList.toggle('hidden', !shouldOpen)
     toggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false')
+    if(shouldOpen) menu.querySelector('.profile-menu-item:not(.hidden)')?.focus()
 }
 
 function closeProfileMenu(){

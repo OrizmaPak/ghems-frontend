@@ -271,6 +271,11 @@ header {
     margin-right: 0.15rem;
 }
 
+.profile-menu.hidden, .profile-menu-item.hidden { display: none !important; }
+.portal-avatar-button[aria-expanded="true"] .profile-menu-chevron { transform: rotate(180deg); }
+.portal-avatar-button:focus-visible, .profile-menu-item:focus-visible { outline: 2px solid #176790; outline-offset: 2px; }
+.profile-menu-heading div { min-width: 0; overflow-wrap: anywhere; }
+
 .profile-menu {
     position: absolute;
     top: calc(100% + 0.75rem);
@@ -804,7 +809,7 @@ header {
         display: none;
     }
 
-    .portal-avatar {
+    .profile-menu-chevron {
         display: none;
     }
 
