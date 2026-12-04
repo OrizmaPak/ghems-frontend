@@ -137,6 +137,7 @@ window.onload = function() {
     runpermissioncheck('state')
     window.addEventListener('popstate', resolveUrlPage);
     window.addEventListener('resize', syncHeaderHeight);
+    document.addEventListener('click', closeProfileMenuOnOutsideClick);
 
     const toggler = document.getElementById('toggler')
     if(toggler) toggler.addEventListener('click', toggleNavigation)
@@ -211,6 +212,51 @@ window.onload = function() {
 
 }
 
+function toggleProfileMenu(event){
+    event?.stopPropagation()
+    const menu = document.getElementById('profile-menu')
+    const toggle = document.getElementById('profile-menu-toggle')
+    if(!menu || !toggle) return
+    const shouldOpen = menu.classList.contains('hidden')
+    menu.classList.toggle('hidden', !shouldOpen)
+    toggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false')
+}
+
+function closeProfileMenu(){
+    const menu = document.getElementById('profile-menu')
+    const toggle = document.getElementById('profile-menu-toggle')
+    if(menu) menu.classList.add('hidden')
+    if(toggle) toggle.setAttribute('aria-expanded', 'false')
+}
+
+function closeProfileMenuOnOutsideClick(event){
+    const container = document.getElementById('profile-menu-container')
+    if(container && !container.contains(event.target)) closeProfileMenu()
+}
+
+function syncHeaderProfileMenu(grantedPermissions){
+    const permissions = grantedPermissions instanceof Set
+        ? grantedPermissions
+        : buildGrantedPermissionSet(grantedPermissions || '')
+    const isSuperAdmin = permissions.has('*') || currentUserIsSuperAdmin()
+    document.querySelectorAll('[data-profile-permission]').forEach(item => {
+        const permission = normalizePermissionName(item.dataset.profilePermission)
+        item.classList.toggle('hidden', !isSuperAdmin && !permissions.has(permission))
+    })
+}
+
+async function openProfileMenuRoute(route){
+    closeProfileMenu()
+    if(!route) return
+    const profile = await fetchCurrentUserProfileCached()
+    const permission = normalizePermissionName(route === 'settings' ? 'SETTINGS' : 'PROFILE')
+    if(!currentUserIsSuperAdmin() && !profile?.grantedPermissions?.has('*') && !profile?.grantedPermissions?.has(permission)){
+        return notification('You do not have permission to access this page', 0)
+    }
+    routerEvent(route)
+    showActiveRoute()
+}
+
 function decorateNavigationDescriptions(){
     const navItems = document.querySelectorAll('#navigation [title]')
     navItems.forEach(item => {
@@ -246,6 +292,7 @@ function showAllNavigationItems(){
     for(let i=0; i<titles.length; i++){
         titles[i].classList.remove('hidden')
     }
+    syncHeaderProfileMenu(new Set(['*']))
 }
 
 function enforceSuperAdminNavigation(){
@@ -370,6 +417,7 @@ async function runPermissions(){
         request.grantedPermissions || buildGrantedPermissionSet(userpermission),
         permission_switch
     )
+    syncHeaderProfileMenu(request.grantedPermissions || buildGrantedPermissionSet(userpermission))
     navigationContainer.style.visibility = 'visible'
 }
 

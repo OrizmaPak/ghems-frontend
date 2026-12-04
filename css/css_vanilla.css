@@ -247,6 +247,111 @@ header {
     line-height: 1.2;
 }
 
+.portal-avatar-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.15rem;
+    border: 1px solid rgba(154, 195, 255, 0.45) !important;
+    border-radius: 999px !important;
+    background: rgba(153, 204, 255, 0.18) !important;
+    color: var(--color-text-primary) !important;
+    transition: var(--transition-base);
+}
+
+.portal-avatar-button:hover,
+.portal-avatar-button[aria-expanded="true"] {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(127, 180, 255, 0.35);
+}
+
+.profile-menu-chevron {
+    font-size: 16px !important;
+    margin-right: 0.15rem;
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 600;
+    width: 235px;
+    padding: 0.5rem;
+    border: 1px solid rgba(154, 195, 255, 0.42);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.profile-menu-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 0.75rem 0.8rem;
+    color: var(--color-text-primary);
+}
+
+.profile-menu-heading > .material-symbols-outlined {
+    color: var(--color-primary, #168a65);
+    font-size: 24px;
+}
+
+.profile-menu-heading strong,
+.profile-menu-heading small {
+    display: block;
+}
+
+.profile-menu-heading strong {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profile-menu-heading small {
+    margin-top: 0.15rem;
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+}
+
+.profile-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.75rem;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: transparent !important;
+    color: var(--color-text-primary) !important;
+    text-align: left;
+    font-size: 0.82rem;
+    transition: var(--transition-base);
+}
+
+.profile-menu-item:hover {
+    background: rgba(153, 204, 255, 0.2) !important;
+    transform: translateX(2px);
+}
+
+.profile-menu-item > .material-symbols-outlined {
+    color: var(--color-primary, #168a65);
+    font-size: 19px !important;
+}
+
+.profile-menu-divider {
+    height: 1px;
+    margin: 0.35rem 0.5rem;
+    background: rgba(148, 163, 184, 0.25);
+}
+
+.profile-menu-item.profile-menu-logout,
+.profile-menu-item.profile-menu-logout > .material-symbols-outlined {
+    color: #c2414d !important;
+}
+
 #unsettledbillsbadge {
     font-size: 0.55rem !important;
     min-width: 16px;

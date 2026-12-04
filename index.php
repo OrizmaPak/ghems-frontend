@@ -131,12 +131,36 @@ else {
                                     </div>
                                 </div>
                             </div>
-                            <button onclick="logoff()" title="logout" class="portal-icon-btn flex items-center justify-center text-gray-500">
-                                <span class="material-symbols-outlined">power_settings_new</span>
-                            </button>
-                            <span class="portal-avatar w-[34px] h-[34px] lg:w-[40px] lg:h-[40px] rounded-full overflow-hidden">
-                                <img src="./images/default-avatar.png" alt="user avatar" class="w-full h-full object-cover">
-                            </span>
+                            <div id="profile-menu-container" class="relative">
+                                <button type="button" id="profile-menu-toggle" title="Open profile menu" aria-haspopup="true" aria-expanded="false" onclick="toggleProfileMenu(event)" class="portal-avatar-button">
+                                    <span class="portal-avatar w-[34px] h-[34px] lg:w-[40px] lg:h-[40px] rounded-full overflow-hidden">
+                                        <img src="./images/default-avatar.png" alt="user avatar" class="w-full h-full object-cover">
+                                    </span>
+                                    <span class="material-symbols-outlined profile-menu-chevron">expand_more</span>
+                                </button>
+                                <div id="profile-menu" class="profile-menu hidden" role="menu" aria-label="Profile menu">
+                                    <div class="profile-menu-heading">
+                                        <span class="material-symbols-outlined">account_circle</span>
+                                        <div>
+                                            <strong>Account</strong>
+                                            <small>Manage your workspace access</small>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="profile-menu-item hidden" data-profile-permission="PROFILE" role="menuitem" onclick="openProfileMenuRoute('profile')">
+                                        <span class="material-symbols-outlined">person</span>
+                                        <span>Profile</span>
+                                    </button>
+                                    <button type="button" class="profile-menu-item hidden" data-profile-permission="SETTINGS" role="menuitem" onclick="openProfileMenuRoute('settings')">
+                                        <span class="material-symbols-outlined">settings</span>
+                                        <span>Settings</span>
+                                    </button>
+                                    <div class="profile-menu-divider"></div>
+                                    <button type="button" class="profile-menu-item profile-menu-logout" role="menuitem" onclick="logoff()">
+                                        <span class="material-symbols-outlined">power_settings_new</span>
+                                        <span>Log out</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
